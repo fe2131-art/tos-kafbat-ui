@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Kafbat UI TOS 7 Docker application.
+# File name MUST be: kafbat-ui.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI 是运行在您的 TerraMaster NAS 上的 Apache Kafka 集群 Web 管理界面，全部在单个容器内。基于官方 kafbat/kafka-ui 容器镜像打包（Apache-2.0）。它是管理界面而非 Kafka 代理：您需要自己的 Kafka 集群，登录后在配置向导中添加。以 admin 登录，密码在首次启动时生成并保存在应用数据文件夹的 .password 文件中；不预置任何凭据。集群配置保存在应用数据文件夹中。它使用明文 HTTP 并处理您的 Kafka 凭据和消息，请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 220 MB。"
+
+[zh-hk]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI 是運行在您的 TerraMaster NAS 上的 Apache Kafka 叢集 Web 管理介面，全部在單個容器內。基於官方 kafbat/kafka-ui 容器映像打包（Apache-2.0）。它是管理介面而非 Kafka 代理：您需要自己的 Kafka 叢集，登入後在設定精靈中新增。以 admin 登入，密碼在首次啟動時產生並保存在應用程式資料夾的 .password 檔案中；不預置任何憑證。叢集設定保存在應用程式資料夾中。它使用明文 HTTP 並處理您的 Kafka 憑證和訊息，請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 220 MB。"
+
+[en-us]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI is a web UI for Apache Kafka clusters on your TerraMaster NAS, in a single container. Packaged from the official kafbat/kafka-ui container image (Apache-2.0). It is a management UI, not a Kafka broker: you need your own Kafka cluster to connect to, added in the configuration wizard after signing in. Sign in as admin with the password generated on first start and saved as .password in the app data folder; no credential is packaged. Cluster configuration stays in the app data folder. It serves plain HTTP and handles your Kafka credentials and messages, so use it only on a trusted LAN and never expose it to the internet. First download about 220 MB."
+
+[ko-kr]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI는 TerraMaster NAS에서 단일 컨테이너로 실행되는 Apache Kafka 클러스터용 웹 UI입니다. 공식 kafbat/kafka-ui 컨테이너 이미지(Apache-2.0)로 패키징되었습니다. Kafka 브로커가 아닌 관리 UI이므로 연결할 자체 Kafka 클러스터가 필요하며, 로그인 후 구성 마법사에서 추가합니다. 첫 시작 시 생성되어 앱 데이터 폴더의 .password에 저장된 비밀번호로 admin으로 로그인합니다. 사전 설정된 자격 증명은 없습니다. 클러스터 구성은 앱 데이터 폴더에 보관됩니다. 평문 HTTP로 제공되며 Kafka 자격 증명과 메시지를 다루므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 220 MB입니다."
+
+[ja-jp]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI は TerraMaster NAS 上の単一コンテナで動く Apache Kafka クラスタ向け Web UI です。公式 kafbat/kafka-ui コンテナイメージ（Apache-2.0）でパッケージングされています。Kafka ブローカーではなく管理 UI のため、接続先の Kafka クラスタが別途必要です。ログイン後に設定ウィザードで追加してください。ログインは admin で、パスワードは初回起動時に生成されアプリのデータフォルダ内の .password に保存されます。事前に用意された認証情報はありません。クラスタ設定はアプリのデータフォルダに保存されます。平文 HTTP で提供され、Kafka の認証情報とメッセージを扱うため、信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。初回ダウンロードは約 220 MB です。"
+
+[de-de]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI ist eine Weboberfläche für Apache-Kafka-Cluster auf Ihrem TerraMaster NAS in einem einzigen Container. Gepackt aus dem offiziellen kafbat/kafka-ui-Container-Image (Apache-2.0). Es ist eine Verwaltungsoberfläche, kein Kafka-Broker: Sie brauchen einen eigenen Kafka-Cluster, den Sie nach der Anmeldung im Konfigurationsassistenten hinzufügen. Melden Sie sich als admin mit dem beim ersten Start erzeugten Passwort an, das als .password im App-Datenordner gespeichert wird; keine Zugangsdaten sind vorinstalliert. Die Cluster-Konfiguration bleibt im App-Datenordner. Es läuft über unverschlüsseltes HTTP und verarbeitet Ihre Kafka-Zugangsdaten und Nachrichten: nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Erster Download etwa 220 MB."
+
+[fr-fr]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI est une interface web pour les clusters Apache Kafka sur votre NAS TerraMaster, dans un seul conteneur. Packagé à partir de l'image de conteneur officielle kafbat/kafka-ui (Apache-2.0). C'est une interface de gestion, pas un broker Kafka : il vous faut votre propre cluster Kafka, à ajouter dans l'assistant de configuration après connexion. Connectez-vous en tant qu'admin avec le mot de passe généré au premier démarrage et enregistré dans .password du dossier de données ; aucun identifiant n'est préinstallé. La configuration des clusters reste dans le dossier de données. En HTTP en clair, il manipule vos identifiants Kafka et vos messages : réseau local de confiance uniquement, ne l'exposez jamais à Internet. Premier téléchargement d'environ 220 Mo."
+
+[it-it]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI è un'interfaccia web per cluster Apache Kafka sul tuo NAS TerraMaster, in un singolo container. Pacchettizzato dall'immagine container ufficiale kafbat/kafka-ui (Apache-2.0). È un'interfaccia di gestione, non un broker Kafka: ti serve un tuo cluster Kafka a cui connetterti, da aggiungere nella procedura guidata di configurazione dopo l'accesso. Accedi come admin con la password generata al primo avvio e salvata come .password nella cartella dati dell'app; nessuna credenziale è preinstallata. La configurazione dei cluster resta nella cartella dati dell'app. Usa HTTP in chiaro e gestisce le tue credenziali Kafka e i messaggi: solo LAN fidata, non esporlo mai a Internet. Primo download circa 220 MB."
+
+[es-es]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI es una interfaz web para clústeres Apache Kafka en tu NAS TerraMaster, en un solo contenedor. Empaquetado desde la imagen de contenedor oficial kafbat/kafka-ui (Apache-2.0). Es una interfaz de gestión, no un broker Kafka: necesitas tu propio clúster Kafka al que conectarte, añadido en el asistente de configuración tras iniciar sesión. Inicia sesión como admin con la contraseña generada en el primer arranque y guardada como .password en la carpeta de datos de la app; no hay ninguna credencial preinstalada. La configuración de clústeres se queda en la carpeta de datos de la app. Usa HTTP sin cifrar y maneja tus credenciales Kafka y mensajes: solo en una LAN de confianza, nunca lo expongas a Internet. Primera descarga de unos 220 MB."
+
+[hu-hu]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "A Kafbat UI egy webes felület Apache Kafka-fürtökhöz a TerraMaster NAS-án, egyetlen konténerben. A hivatalos kafbat/kafka-ui konténerképből csomagolva (Apache-2.0). Kezelőfelület, nem Kafka-broker: saját Kafka-fürtre van szüksége, amelyet bejelentkezés után a konfigurációs varázslóban adhat hozzá. Jelentkezzen be adminként az első indításkor generált, az alkalmazás adatmappájában .password néven mentett jelszóval; előre telepített hitelesítő adat nincs. A fürtkonfiguráció az alkalmazás adatmappájában marad. Titkosítatlan HTTP-t használ és a Kafka-hitelesítő adatait és üzeneteit kezeli: csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Az első letöltés körülbelül 220 MB."
+
+[pl-pl]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI to interfejs webowy dla klastrów Apache Kafka na Twoim NAS TerraMaster, w jednym kontenerze. Spakowano z oficjalnego obrazu kontenera kafbat/kafka-ui (Apache-2.0). To interfejs zarządzania, a nie broker Kafka: potrzebujesz własnego klastra Kafka, który dodasz w kreatorze konfiguracji po zalogowaniu. Zaloguj się jako admin hasłem wygenerowanym przy pierwszym uruchomieniu i zapisanym jako .password w folderze danych aplikacji; żadne dane logowania nie są preinstalowane. Konfiguracja klastrów pozostaje w folderze danych aplikacji. Działa przez niezaszyfrowane HTTP i obsługuje Twoje dane logowania Kafka oraz wiadomości: używaj tylko w zaufanej sieci LAN, nigdy nie wystawiaj do internetu. Pierwsze pobranie około 220 MB."
+
+[tr-tr]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI, TerraMaster NAS'ınızda tek bir kapsayıcıda çalışan Apache Kafka kümeleri için bir web arayüzüdür. Resmi kafbat/kafka-ui kapsayıcı görüntüsünden (Apache-2.0) paketlenmiştir. Bir yönetim arayüzüdür, Kafka broker'ı değildir: bağlanmak için kendi Kafka kümenize ihtiyacınız vardır; oturum açtıktan sonra yapılandırma sihirbazında eklenir. İlk başlatmada oluşturulan ve uygulama veri klasöründe .password olarak kaydedilen parolayla admin olarak oturum açın; önceden yüklenmiş kimlik bilgisi yoktur. Küme yapılandırması uygulama veri klasöründe kalır. Düz HTTP kullanır ve Kafka kimlik bilgilerinizi ve mesajlarınızı işler: yalnızca güvenilir bir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 220 MB."
+
+[ru-ru]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI — веб-интерфейс для кластеров Apache Kafka на вашем NAS TerraMaster в одном контейнере. Упаковано из официального образа контейнера kafbat/kafka-ui (Apache-2.0). Это интерфейс управления, а не брокер Kafka: вам нужен собственный кластер Kafka для подключения, который добавляется в мастере настройки после входа. Войдите как admin с паролем, сгенерированным при первом запуске и сохранённым как .password в папке данных приложения; никаких учётных данных не предустановлено. Конфигурация кластеров остаётся в папке данных приложения. Работает по открытому HTTP и обрабатывает ваши учётные данные Kafka и сообщения: используйте только в доверенной локальной сети, никогда не публикуйте в интернет. Первая загрузка около 220 МБ."
+
+[pt-pt]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "O Kafbat UI é uma interface web para clusters Apache Kafka no seu NAS TerraMaster, num único contentor. Empacotado a partir da imagem de contentor oficial kafbat/kafka-ui (Apache-2.0). É uma interface de gestão, não um broker Kafka: precisa do seu próprio cluster Kafka para se ligar, adicionado no assistente de configuração após iniciar sessão. Inicie sessão como admin com a palavra-passe gerada no primeiro arranque e guardada como .password na pasta de dados da aplicação; nenhuma credencial vem pré-instalada. A configuração dos clusters fica na pasta de dados da aplicação. Usa HTTP sem encriptação e trata das suas credenciais Kafka e mensagens: apenas numa LAN de confiança, nunca o exponha à internet. Primeiro download de cerca de 220 MB."
+
+[cs-cz]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI je webové rozhraní pro clustery Apache Kafka na vašem NAS TerraMaster v jednom kontejneru. Zabaleno z oficiálního kontejnerového obrazu kafbat/kafka-ui (Apache-2.0). Je to správní rozhraní, nikoli broker Kafka: potřebujete vlastní cluster Kafka, který po přihlášení přidáte v průvodci konfigurací. Přihlaste se jako admin heslem vygenerovaným při prvním spuštění a uloženým jako .password ve složce dat aplikace; žádné přihlašovací údaje nejsou předinstalovány. Konfigurace clusterů zůstává ve složce dat aplikace. Používá nešifrované HTTP a zpracovává vaše přihlašovací údaje Kafka a zprávy: používejte pouze v důvěryhodné síti LAN, nikdy nevystavujte internetu. První stažení asi 220 MB."
+
+[da-dk]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI er en webgrænseflade til Apache Kafka-klynger på din TerraMaster NAS i én container. Pakket fra det officielle kafbat/kafka-ui-containerimage (Apache-2.0). Det er en administrationsgrænseflade, ikke en Kafka-broker: du skal bruge din egen Kafka-klynge at forbinde til, som tilføjes i konfigurationsguiden efter login. Log ind som admin med adgangskoden, der genereres ved første start og gemmes som .password i appens datamappe; ingen legitimationsoplysninger er forudinstalleret. Klyngekonfigurationen forbliver i appens datamappe. Den bruger ukrypteret HTTP og håndterer dine Kafka-legitimationsoplysninger og beskeder: brug kun på et betroet LAN, udstil den aldrig på internettet. Første download ca. 220 MB."
+
+[nl-nl]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI is een webinterface voor Apache Kafka-clusters op uw TerraMaster NAS, in één container. Verpakt vanuit de officiële kafbat/kafka-ui-containerimage (Apache-2.0). Het is een beheerdersinterface, geen Kafka-broker: u hebt uw eigen Kafka-cluster nodig om verbinding mee te maken, toegevoegd in de configuratiewizard na het aanmelden. Meld u aan als admin met het wachtwoord dat bij de eerste start wordt gegenereerd en als .password in de app-gegevensmap wordt opgeslagen; er zijn geen inloggegevens voorgeïnstalleerd. De clusterconfiguratie blijft in de app-gegevensmap. Het gebruikt onversleuteld HTTP en verwerkt uw Kafka-inloggegevens en berichten: alleen op een vertrouwd LAN gebruiken, nooit blootstellen aan internet. Eerste download ongeveer 220 MB."
+
+[nb-no]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI er et webgrensesnitt for Apache Kafka-klynger på din TerraMaster NAS, i én container. Pakket fra det offisielle kafbat/kafka-ui-containerbildet (Apache-2.0). Det er et administrasjonsgrensesnitt, ikke en Kafka-broker: du trenger din egen Kafka-klynge å koble til, lagt til i konfigurasjonsveiviseren etter innlogging. Logg inn som admin med passordet som genereres ved første oppstart og lagres som .password i appens datamappe; ingen legitimasjon er forhåndsinstallert. Klyngekonfigurasjonen blir i appens datamappe. Den bruker ukryptert HTTP og håndterer Kafka-legitimasjonen og meldingene dine: bruk kun på et pålitelig LAN, aldri eksponer den på internett. Første nedlasting ca. 220 MB."
+
+[sv-se]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI är ett webbgränssnitt för Apache Kafka-kluster på din TerraMaster NAS, i en enda container. Paketerat från den officiella kafbat/kafka-ui-containeravbildningen (Apache-2.0). Det är ett administrationsgränssnitt, inte en Kafka-broker: du behöver ditt eget Kafka-kluster att ansluta till, som läggs till i konfigurationsguiden efter inloggning. Logga in som admin med lösenordet som genereras vid första start och sparas som .password i appens datamapp; inga inloggningsuppgifter är förinstallerade. Klusterkonfigurationen stannar i appens datamapp. Den använder okrypterad HTTP och hanterar dina Kafka-inloggningsuppgifter och meddelanden: använd endast på ett betrott LAN, exponera den aldrig mot internet. Första nedladdning ca 220 MB."
+
+[el-gr]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Το Kafbat UI είναι μια διαδικτυακή διεπαφή για συστάδες Apache Kafka στο TerraMaster NAS σας, σε ένα μόνο κοντέινερ. Συσκευασμένο από την επίσημη εικόνα κοντέινερ kafbat/kafka-ui (Apache-2.0). Είναι διεπαφή διαχείρισης, όχι broker Kafka: χρειάζεστε τη δική σας συστάδα Kafka για σύνδεση, που προστίθεται στον οδηγό διαμόρφωσης μετά τη σύνδεση. Συνδεθείτε ως admin με τον κωδικό που δημιουργείται κατά την πρώτη εκκίνηση και αποθηκεύεται ως .password στον φάκελο δεδομένων της εφαρμογής· κανένα διαπιστευτήριο δεν είναι προεγκατεστημένο. Η διαμόρφωση συστάδων παραμένει στον φάκελο δεδομένων της εφαρμογής. Χρησιμοποιεί απλό HTTP και χειρίζεται τα διαπιστευτήρια Kafka και τα μηνύματά σας: μόνο σε αξιόπιστο LAN, ποτέ μην το εκθέτετε στο διαδίκτυο. Πρώτη λήψη περίπου 220 MB."
+
+[ro-ro]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI este o interfață web pentru clustere Apache Kafka pe NAS-ul dvs. TerraMaster, într-un singur container. Ambalat din imaginea oficială de container kafbat/kafka-ui (Apache-2.0). Este o interfață de administrare, nu un broker Kafka: aveți nevoie de propriul cluster Kafka la care să vă conectați, adăugat în expertul de configurare după autentificare. Autentificați-vă ca admin cu parola generată la prima pornire și salvată ca .password în folderul de date al aplicației; nicio credențială nu este preinstalată. Configurația clusterelor rămâne în folderul de date al aplicației. Folosește HTTP necriptat și gestionează credențialele Kafka și mesajele dvs.: doar într-o rețea LAN de încredere, nu îl expuneți niciodată la internet. Prima descărcare aproximativ 220 MB."
+
+[th-th]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI คือเว็บอินเทอร์เฟซสำหรับคลัสเตอร์ Apache Kafka บน TerraMaster NAS ของคุณ ในคอนเทนเนอร์เดียว บรรจุจากอิมเมจคอนเทนเนอร์อย่างเป็นทางการ kafbat/kafka-ui (Apache-2.0) เป็นอินเทอร์เฟซการจัดการ ไม่ใช่ Kafka broker: คุณต้องมีคลัสเตอร์ Kafka ของตัวเองเพื่อเชื่อมต่อ โดยเพิ่มในตัวช่วยการกำหนดค่าหลังเข้าสู่ระบบ เข้าสู่ระบบในชื่อ admin ด้วยรหัสผ่านที่สร้างเมื่อเริ่มต้นครั้งแรกและบันทึกเป็น .password ในโฟลเดอร์ข้อมูลแอป ไม่มีข้อมูลประจำตัวที่ติดตั้งไว้ล่วงหน้า การกำหนดค่าคลัสเตอร์อยู่ในโฟลเดอร์ข้อมูลแอป ใช้ HTTP แบบธรรมดาและจัดการข้อมูลประจำตัว Kafka และข้อความของคุณ: ใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น อย่าเปิดเผยสู่อินเทอร์เน็ต ดาวน์โหลดครั้งแรกประมาณ 220 MB"
+
+[vi-vn]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI là giao diện web cho các cụm Apache Kafka trên NAS TerraMaster của bạn, trong một container duy nhất. Được đóng gói từ image container chính thức kafbat/kafka-ui (Apache-2.0). Đây là giao diện quản trị, không phải Kafka broker: bạn cần cụm Kafka của riêng mình để kết nối, được thêm trong trình hướng dẫn cấu hình sau khi đăng nhập. Đăng nhập với tên admin bằng mật khẩu được tạo khi khởi động lần đầu và lưu dưới dạng .password trong thư mục dữ liệu của ứng dụng; không có thông tin đăng nhập nào được cài sẵn. Cấu hình cụm nằm trong thư mục dữ liệu của ứng dụng. Nó dùng HTTP thuần và xử lý thông tin đăng nhập Kafka cùng tin nhắn của bạn: chỉ dùng trong LAN tin cậy, không bao giờ phơi ra internet. Tải lần đầu khoảng 220 MB."
+
+[id-id]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI adalah antarmuka web untuk kluster Apache Kafka di NAS TerraMaster Anda, dalam satu kontainer. Dikemas dari image kontainer resmi kafbat/kafka-ui (Apache-2.0). Ini adalah antarmuka manajemen, bukan broker Kafka: Anda memerlukan kluster Kafka Anda sendiri untuk terhubung, ditambahkan di wizard konfigurasi setelah masuk. Masuk sebagai admin dengan kata sandi yang dibuat saat pertama kali dijalankan dan disimpan sebagai .password di folder data aplikasi; tidak ada kredensial yang terpasang. Konfigurasi kluster tetap di folder data aplikasi. Menggunakan HTTP biasa dan menangani kredensial Kafka serta pesan Anda: gunakan hanya di LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 220 MB."
+
+[ar-sa]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI هي واجهة ويب لمجموعات Apache Kafka على جهاز TerraMaster NAS الخاص بك، في حاوية واحدة. مُعبأة من صورة الحاوية الرسمية kafbat/kafka-ui (Apache-2.0). إنها واجهة إدارة وليست وسيط Kafka: تحتاج إلى مجموعة Kafka الخاصة بك للاتصال بها، وتُضاف في معالج الإعداد بعد تسجيل الدخول. سجّل الدخول باسم admin باستخدام كلمة المرور المُنشأة عند أول تشغيل والمحفوظة باسم .password في مجلد بيانات التطبيق؛ لا توجد بيانات اعتماد مثبتة مسبقًا. يبقى إعداد المجموعات في مجلد بيانات التطبيق. تستخدم HTTP غير مشفر وتتعامل مع بيانات اعتماد Kafka ورسائلك: استخدمها فقط على شبكة محلية موثوقة، ولا تعرضها أبدًا للإنترنت. التنزيل الأول حوالي 220 ميغابايت."
+
+[he-il]
+name = "Kafbat UI"
+auth = "__PUBLISHER__"
+descript = "Kafbat UI הוא ממשק אינטרנט לאשכולות Apache Kafka ב-TerraMaster NAS שלך, במיכל אחד. ארוז מתמונת המיכל הרשמית kafbat/kafka-ui (Apache-2.0). זהו ממשק ניהול, לא ברוקר Kafka: אתה צריך אשכול Kafka משלך להתחבר אליו, המתווסף באשף התצורה לאחר ההתחברות. התחבר בשם admin עם הסיסמה שנוצרת בהפעלה הראשונה ונשמרת כ-.password בתיקיית נתוני האפליקציה; שום אישור אינו מותקן מראש. תצורת האשכולות נשארת בתיקיית נתוני האפליקציה. הוא משתמש ב-HTTP רגיל ומטפל באישורי Kafka ובהודעות שלך: השתמש רק ב-LAN מהימן, לעולם אל תחשוף אותו לאינטרנט. הורדה ראשונה כ-220 MB."

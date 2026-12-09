@@ -1,0 +1,107 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Kafbat UI image (kafbat/kafka-ui on
+    # Docker Hub; the official documentation lists
+    # Docker Hub as one of the project's own registries
+    # alongside GHCR and AWS ECR, with GHCR as the main
+    # registry and the others as mirrors),
+    # version-pinned to v1.5.1 for amd64 and arm64
+    # (verified from the registry index; the rolling
+    # latest tag resolves to the identical index
+    # digest), not latest.
+    image: kafbat/kafka-ui:v1.5.1
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # /etc/kafkaui holds the dynamic cluster
+      # configuration (dynamic_config.yaml, written by
+      # the configuration wizard) plus the generated
+      # login password file (.password, see the command
+      # below). Mounting the TOS data folder keeps them
+      # across restarts and upgrades. An empty folder
+      # is safe: Kafbat UI starts with no clusters and
+      # the wizard creates the configuration file on
+      # first save (verified live). Kafbat UI is a
+      # management UI, not a Kafka broker: a Kafka
+      # cluster of your own is required to connect to
+      # (see the .lang).
+      - /Volume1/DockerAppData/__APP_ID__/data:/etc/kafkaui
+    # Web UI port only (8080 inside the container):
+    # the cluster management UI and its API are served
+    # from this one port.
+    ports:
+      - "18174:8080"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      # Single-user login form. Without AUTH_TYPE the
+      # upstream default leaves the UI unauthenticated,
+      # so the login form is pinned on here. The
+      # matching SPRING_SECURITY_USER_PASSWORD is
+      # generated per installation by the command
+      # below; no credential is packaged.
+      - AUTH_TYPE=LOGIN_FORM
+      - SPRING_SECURITY_USER_NAME=admin
+      # Lets the user add and edit Kafka clusters in
+      # the configuration wizard; the result is stored
+      # as dynamic_config.yaml in the data folder.
+      - DYNAMIC_CONFIG_ENABLED=true
+      # The image's Zulu JDK launcher needs its lib
+      # directory on the musl loader path in some
+      # container runtimes (without it java fails with
+      # "Error loading shared library libjli.so",
+      # verified live); pinning it here is harmless
+      # where the loader resolves it by itself.
+      - LD_LIBRARY_PATH=/usr/lib/jvm/zulu25/lib
+    # user: "0:0" is DELIBERATE, same shape as
+    # Alertmanager / Prometheus. The image runs as
+    # user "kafkaui" by design and has no setup step
+    # that chowns /etc/kafkaui, so a TOS data folder
+    # created root-owned would make the dynamic
+    # configuration and the generated password file
+    # unwritable and the container would fail on
+    # first boot. Running as root only affects file
+    # ownership inside the mounted data folder.
+    user: "0:0"
+    # Kafbat UI has no first-run wizard to set a
+    # login: access is controlled by the
+    # AUTH_TYPE / SPRING_SECURITY_USER_* environment
+    # variables, and leaving AUTH_TYPE unset would
+    # leave the app unauthenticated. Shipping a fixed
+    # password would ship a known secret, so this
+    # command generates a random password on first
+    # start, saves it as .password in the TOS data
+    # folder (mode 600) and exports it as
+    # SPRING_SECURITY_USER_PASSWORD; on later starts
+    # it reuses that file, so editing .password and
+    # restarting changes the login password. No
+    # credential is packaged. It then execs the
+    # image's own java command unchanged (the image
+    # Cmd, verified from the registry config blobs
+    # for both arches).
+    command: ["sh", "-c", "if [ ! -s /etc/kafkaui/.password ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /etc/kafkaui/.password && chmod 600 /etc/kafkaui/.password; fi; SPRING_SECURITY_USER_PASSWORD=$$(cat /etc/kafkaui/.password); export SPRING_SECURITY_USER_PASSWORD; exec java --add-opens java.rmi/javax.rmi.ssl=ALL-UNNAMED $$JAVA_OPTS -jar /api.jar"]
+    # The connection is plain HTTP and Kafbat UI
+    # handles your Kafka credentials and messages, so
+    # use it only on a trusted LAN and never expose
+    # it to the internet (see the .lang, disclosed in
+    # all 26 languages).
+    healthcheck:
+      # The image ships no HEALTHCHECK, so the compose
+      # probes the upstream liveness endpoint
+      # /actuator/health with the image's busybox wget;
+      # it answers 200 once the server is up, before
+      # any login. Proxy variables are unset first so
+      # the probe always goes directly to loopback.
+      # Verified live: exit 0 against the running
+      # server, exit 1 against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:8080/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18174
+    protocol: http
