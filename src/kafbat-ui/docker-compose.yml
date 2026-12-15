@@ -14,19 +14,19 @@ services:
     image: kafbat/kafka-ui:v1.5.1
     container_name: __APP_ID__
     restart: unless-stopped
+    # /etc/kafkaui holds the dynamic cluster
+    # configuration (dynamic_config.yaml, written by
+    # the configuration wizard) plus the generated
+    # login password file (.password, see the command
+    # below). Mounting the TOS data folder keeps them
+    # across restarts and upgrades. An empty folder
+    # is safe: Kafbat UI starts with no clusters and
+    # the wizard creates the configuration file on
+    # first save (verified live). Kafbat UI is a
+    # management UI, not a Kafka broker: a Kafka
+    # cluster of your own is required to connect to
+    # (see the .lang).
     volumes:
-      # /etc/kafkaui holds the dynamic cluster
-      # configuration (dynamic_config.yaml, written by
-      # the configuration wizard) plus the generated
-      # login password file (.password, see the command
-      # below). Mounting the TOS data folder keeps them
-      # across restarts and upgrades. An empty folder
-      # is safe: Kafbat UI starts with no clusters and
-      # the wizard creates the configuration file on
-      # first save (verified live). Kafbat UI is a
-      # management UI, not a Kafka broker: a Kafka
-      # cluster of your own is required to connect to
-      # (see the .lang).
       - /Volume1/DockerAppData/__APP_ID__/data:/etc/kafkaui
     # Web UI port only (8080 inside the container):
     # the cluster management UI and its API are served
@@ -43,6 +43,11 @@ services:
       # below; no credential is packaged.
       - AUTH_TYPE=LOGIN_FORM
       - SPRING_SECURITY_USER_NAME=admin
+      # V1 fix 2026-12-15: the built-in version
+      # check is on by default (hourly GET to
+      # api.github.com for the latest release), so
+      # it is pinned off here; no telemetry is sent.
+      - GITHUB_RELEASE_INFO_ENABLED=false
       # Lets the user add and edit Kafka clusters in
       # the configuration wizard; the result is stored
       # as dynamic_config.yaml in the data folder.
@@ -54,16 +59,13 @@ services:
       # verified live); pinning it here is harmless
       # where the loader resolves it by itself.
       - LD_LIBRARY_PATH=/usr/lib/jvm/zulu25/lib
-    # user: "0:0" is DELIBERATE, same shape as
-    # Alertmanager / Prometheus. The image runs as
-    # user "kafkaui" by design and has no setup step
-    # that chowns /etc/kafkaui, so a TOS data folder
-    # created root-owned would make the dynamic
+    # V1 fix 2026-12-14: the image runs as user
+    # "kafkaui" by design and has no setup step that
+    # chowns /etc/kafkaui. The TOS installer chowns
+    # the data folder to this user, so the dynamic
     # configuration and the generated password file
-    # unwritable and the container would fail on
-    # first boot. Running as root only affects file
-    # ownership inside the mounted data folder.
-    user: "0:0"
+    # stay writable without root.
+    user: "kafkaui"
     # Kafbat UI has no first-run wizard to set a
     # login: access is controlled by the
     # AUTH_TYPE / SPRING_SECURITY_USER_* environment
